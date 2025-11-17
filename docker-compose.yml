@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8081:8081"
+    volumes:
+      - backend-logs:/app/logs
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+volumes:
+  backend-logs:
